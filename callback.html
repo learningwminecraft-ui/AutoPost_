@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signing in | AutoPost_</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">AutoPost<span>_</span></a><nav><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<h1>Finishing sign-in…</h1>
+<p id="msg">Returning you to AutoPost_.</p>
+</main>
+<script>
+  // Hand TikTok's sign-in result back to the AutoPost_ app running on this computer.
+  var q = location.search;
+  if (q && (q.indexOf("code=") > -1 || q.indexOf("error=") > -1)) {
+    location.replace("http://localhost:8723/callback" + q);
+  } else {
+    document.getElementById("msg").textContent = "Nothing to do here. Start sign-in from the AutoPost_ app.";
+  }
+</script>
+</body>
+</html>
